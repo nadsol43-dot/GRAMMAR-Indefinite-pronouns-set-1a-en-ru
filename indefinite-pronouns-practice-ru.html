@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>nobody · nothing · nowhere · no-one · none · neither · both · either — Practice (RU)</title>
+<style>
+  :root{
+    --bg:#eef1f8;
+    --card:#ffffff;
+    --ink:#1c2333;
+    --muted:#5f6a80;
+    --line:#e2e7f2;
+    --indigo:#4c5bd4;
+    --indigo-dark:#3a46ad;
+    --good:#12946a;
+    --good-bg:#e6f7f0;
+    --bad:#cf3c46;
+    --bad-bg:#fdecee;
+    --amber:#b4761a;
+    --amber-bg:#fdf3e2;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:
+      radial-gradient(1100px 500px at 12% -10%, #dfe6fb 0%, rgba(223,230,251,0) 60%),
+      radial-gradient(900px 480px at 100% 0%, #e3f6f1 0%, rgba(227,246,241,0) 55%),
+      var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+    padding:26px 16px 70px;
+    min-height:100vh;
+  }
+  .wrap{max-width:820px;margin:0 auto}
+
+  header.top{margin-bottom:18px}
+  .eyebrow{
+    display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--indigo);font-weight:700;background:#e6e9fb;border-radius:999px;
+    padding:5px 12px;margin-bottom:10px;
+  }
+  h1{font-size:clamp(22px,4.4vw,31px);line-height:1.22;margin:0 0 8px;letter-spacing:-.02em}
+  h1 .small{display:block;font-size:.55em;font-weight:600;color:var(--muted);letter-spacing:0;margin-top:6px}
+  .lede{color:var(--muted);font-size:15px;margin:0;max-width:64ch}
+
+  /* ---------- reference ---------- */
+  .ref{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);overflow:hidden;margin:18px 0 20px;
+       box-shadow:0 10px 30px -22px rgba(28,35,51,.45)}
+  .ref summary{
+    cursor:pointer;list-style:none;padding:14px 18px;font-weight:700;font-size:15px;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  .ref summary::-webkit-details-marker{display:none}
+  .ref summary .chev{transition:transform .2s;color:var(--muted);font-size:13px}
+  .ref[open] summary .chev{transform:rotate(180deg)}
+  .ref-body{padding:0 18px 18px;border-top:1px solid var(--line)}
+  .ref-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+  .ref-box{background:#f8faff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .ref-box h3{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--indigo)}
+  .ref-box p{margin:0 0 6px;font-size:14px}
+  .ref-box ul{margin:0;padding-left:18px;font-size:14px}
+  .ref-box li{margin:2px 0}
+  .ref-box b{color:var(--indigo-dark)}
+  .warn{background:var(--amber-bg);border-color:#f2dfba}
+  .warn h3{color:var(--amber)}
+  .warn em{font-style:normal;text-decoration:line-through;color:#a4653f}
+  .warn strong{color:#26543f}
+
+  /* ---------- card ---------- */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:0 20px 50px -34px rgba(28,35,51,.55);padding:20px;
+  }
+  .modebar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .tab{
+    border:1px solid var(--line);background:#f7f9fd;color:var(--muted);
+    font:600 13.5px/1 inherit;padding:10px 14px;border-radius:11px;cursor:pointer;transition:.16s;
+  }
+  .tab:hover{border-color:#c9d2ea;color:var(--ink)}
+  .tab.on{background:var(--indigo);border-color:var(--indigo);color:#fff;box-shadow:0 8px 18px -12px var(--indigo)}
+
+  .stats{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .bar{flex:1;height:8px;background:#e8ecf6;border-radius:99px;overflow:hidden}
+  .bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5b6bdb,#2bb08a);border-radius:99px;transition:width .3s}
+  .counter{font:700 13px/1 inherit;color:var(--muted);white-space:nowrap}
+  .score{font:700 13px/1 inherit;color:var(--indigo);white-space:nowrap;background:#eef1fd;padding:7px 10px;border-radius:9px}
+
+  .prompt{
+    font-size:clamp(18px,3.2vw,21px);line-height:1.7;margin:6px 0 4px;font-weight:500;
+  }
+  .gap{
+    display:inline-block;min-width:92px;text-align:center;border-bottom:2px solid var(--indigo);
+    color:var(--indigo);font-weight:800;padding:0 6px;
+  }
+  .tag{font:600 12px/1 inherit;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px;display:block}
+  .ru{
+    font-size:14px;line-height:1.5;color:#7b869c;margin:0 0 14px;
+    padding-left:11px;border-left:3px solid #e2e7f2;
+  }
+  .ru.on{display:block;animation:pop .18s ease-out}
+  .ru:not(.on){display:none}
+  .ru .gap{border-bottom-color:#c3cce0;color:#7b869c;min-width:66px;font-weight:700}
+  .sent + .ru{margin-top:10px}
+  .rubtn{
+    display:inline-flex;align-items:center;gap:6px;margin:0 0 14px;
+    font:600 12.5px/1 inherit;color:#6c7896;background:#f2f5fc;border:1px solid #e2e7f2;
+    border-radius:8px;padding:7px 11px;cursor:pointer;transition:.15s;
+  }
+  .rubtn:hover{background:#eaeffb;color:#4c5bd4;border-color:#cdd6ef}
+  .rubtn::before{content:"🇷🇺";font-size:12px}
+  .rubtn[aria-expanded="true"]{background:#eef1fd;color:#4c5bd4;border-color:#cdd6ef}
+
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  @media (max-width:520px){.opts{grid-template-columns:1fr}}
+  .opt{
+    text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;
+    padding:13px 15px;font:600 16px/1.3 inherit;color:var(--ink);cursor:pointer;transition:.14s;
+  }
+  .opt .key{display:inline-block;min-width:22px;font:700 12px/22px inherit;text-align:center;
+    background:#eef1fd;color:var(--indigo);border-radius:6px;margin-right:9px}
+  .opt:hover:not(:disabled){border-color:#b9c4e8;background:#fafbff;transform:translateY(-1px)}
+  .opt:disabled{cursor:default}
+  .opt.correct{border-color:var(--good);background:var(--good-bg);color:#0c7350}
+  .opt.correct .key{background:#c9ecdd;color:#0c7350}
+  .opt.wrong{border-color:var(--bad);background:var(--bad-bg);color:#a92c36}
+  .opt.wrong .key{background:#f7d2d6;color:#a92c36}
+  .opt.dim{opacity:.55}
+
+  .prompt input{
+    font:700 17px/1.4 inherit;color:var(--indigo);text-align:center;
+    width:9.5em;max-width:100%;border:0;border-bottom:2.5px solid var(--indigo);
+    border-radius:6px 6px 0 0;padding:2px 6px;margin:0 3px;background:#f4f6ff;
+    outline:none;transition:.15s;
+  }
+  .prompt input::placeholder{color:#8a94ab;font-weight:600}
+  .prompt input:focus{background:#fff;box-shadow:0 0 0 3px rgba(76,91,212,.16)}
+  .prompt input.correct{border-bottom-color:var(--good);background:var(--good-bg);color:#0c7350}
+  .prompt input.wrong{border-bottom-color:var(--bad);background:var(--bad-bg);color:#a92c36}
+
+  .btn{
+    font:700 15px/1 inherit;color:#fff;background:var(--indigo);border:0;border-radius:12px;
+    padding:13px 20px;cursor:pointer;transition:.15s;box-shadow:0 10px 22px -14px var(--indigo);
+  }
+  .btn:hover{background:var(--indigo-dark)}
+  .btn:disabled{opacity:.45;cursor:default;box-shadow:none}
+  .btn.ghost{background:#eef1fd;color:var(--indigo);box-shadow:none}
+  .btn.ghost:hover{background:#e2e7fb}
+  .btn.big{padding:15px 26px;font-size:16px}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+
+  .feedback{
+    margin-top:16px;border-radius:12px;padding:13px 15px;font-size:14.5px;
+    border:1px solid transparent;display:none;
+  }
+  .feedback.show{display:block;animation:pop .22s ease-out}
+  @keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  .feedback.ok{background:var(--good-bg);border-color:#bde6d6;color:#0c5f43}
+  .feedback.no{background:var(--bad-bg);border-color:#f6cbd0;color:#8e2830}
+  .feedback .verdict{font-weight:800;display:block;margin-bottom:3px;font-size:14px;letter-spacing:.01em}
+  .feedback .aside{display:block;margin-top:7px;color:var(--muted);font-size:13.5px}
+
+  /* true/false */
+  .sent{font-size:clamp(17px,3vw,20px);font-weight:600;background:#f8faff;border:1px dashed #cdd6ef;
+        border-radius:12px;padding:14px 16px;margin:4px 0 2px}
+  .sent .flag{color:var(--bad)}
+
+  /* results */
+  .results{text-align:center;padding:8px 0 4px}
+  .ring{width:132px;height:132px;margin:6px auto 14px;border-radius:50%;display:grid;place-items:center;
+    background:conic-gradient(var(--indigo) calc(var(--p)*1%),#e8ecf6 0);position:relative}
+  .ring::after{content:"";position:absolute;inset:12px;background:#fff;border-radius:50%}
+  .ring span{position:relative;z-index:1;font:800 26px/1 inherit;color:var(--ink)}
+  .ring span small{display:block;font:600 11px/1.4 inherit;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+  .verdictline{font-size:18px;font-weight:700;margin:0 0 4px}
+  .review{text-align:left;margin:20px 0 0;border-top:1px solid var(--line);padding-top:14px}
+  .review h3{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0 0 10px}
+  .miss{font-size:14.5px;padding:10px 12px;border-radius:10px;background:#fdf7f8;border:1px solid #f7dfe2;margin-bottom:8px}
+  .miss b{color:#0c7350}
+  .miss .w{color:var(--bad);text-decoration:line-through}
+  .miss .gap{min-width:34px;font-weight:800;border-bottom-width:2px;padding:0 4px;line-height:1.2}
+  .miss .y{color:var(--muted);display:block;font-size:13px;margin-top:3px}
+  .hidden{display:none !important}
+  footer.tiny{text-align:center;color:#5f6a80;font-size:12.5px;margin-top:22px}
+  .kbhint{color:var(--muted);font-size:12.5px;margin-top:10px}
+  kbd{font:600 11.5px/1 ui-monospace,Menlo,Consolas,monospace;background:#eef1f8;border:1px solid #dbe2f0;
+      border-bottom-width:2px;border-radius:5px;padding:3px 6px;color:#5b6480}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <span class="eyebrow">English · Quantifiers &amp; indefinite pronouns</span>
+    <h1>nobody · nothing · nowhere · no-one · none · neither · both · either
+      <span class="small">…and the pairs both … and, neither … nor, either … or</span>
+    </h1>
+    <p class="lede">Six short activities of ten items each: choose the missing word, type it yourself, then judge whether a sentence is correct. A Russian translation is one click away under each sentence, and every answer comes with a short explanation.</p>
+  </header>
+
+  <details class="ref">
+    <summary>Quick reference — the rules you need <span class="chev">▾</span></summary>
+    <div class="ref-body">
+      <div class="ref-grid">
+
+        <div class="ref-box">
+          <h3>Pointing at: zero people / things / places</h3>
+          <ul>
+            <li><b>nobody = no-one</b> (people)<br><i>Nobody came.</i></li>
+            <li><b>nothing</b> (things)<br><i>Nothing happened.</i></li>
+            <li><b>nowhere</b> (places)<br><i>We went nowhere.</i></li>
+            <li><b>none</b> (of + group: 3 or more)<br><i>None of the students passed.</i></li>
+          </ul>
+        </div>
+
+        <div class="ref-box">
+          <h3>Two things only → neither / either / both</h3>
+          <ul>
+            <li><b>neither</b> = not one, not the other<br><i>Neither answer is right.</i></li>
+            <li><b>either</b> = one of the two (any one)<br><i>Either bus goes downtown.</i></li>
+            <li><b>both</b> = the two together<br><i>Both answers are right.</i></li>
+            <li style="margin-top:6px">Point at the item directly for exactly two: <b>neither bus</b>, <b>neither answer</b>. <i>None</i> never goes before a singular noun in this way, so <i>none bus</i> is impossible.</li>
+          </ul>
+        </div>
+
+        <div class="ref-box">
+          <h3>Pairs (correlative conjunctions)</h3>
+          <ul>
+            <li><b>both … and</b> → plural verb<br><i>Both Tom and Ann <b>are</b> here.</i></li>
+            <li><b>neither … nor</b> → no, not either<br><i>Neither Tom nor Ann <b>is</b> here.</i></li>
+            <li><b>either … or</b> → a choice<br><i>Either you call or I do.</i></li>
+          </ul>
+        </div>
+
+        <div class="ref-box warn">
+          <h3>Careful — double negatives</h3>
+          <p><em>I didn't see nobody.</em> → <strong>I didn't see anybody.</strong><br>
+             <em>I saw nobody.</em> ✓ (one negative only)</p>
+          <p style="margin-top:8px"><em>He didn't say nothing.</em> → <strong>He didn't say anything.</strong> or <strong>He said nothing.</strong></p>
+        </div>
+
+        <div class="ref-box">
+          <h3>Verb agreement</h3>
+          <ul>
+            <li><b>neither + singular noun</b> → singular verb: <i>Neither answer <b>is</b> correct.</i></li>
+            <li><b>none + of</b> (three or more) → usually singular, plural also accepted: <i>None of the students <b>was/were</b> ready.</i></li>
+            <li><b>both</b> → always plural: <i>Both of them <b>are</b> ready.</i></li>
+          </ul>
+        </div>
+
+        <div class="ref-box">
+          <h3>Word order traps</h3>
+          <ul>
+            <li><b>nowhere</b> is not used after "go to": <i>We went nowhere.</i> / <i>We didn't go anywhere.</i></li>
+            <li><b>none</b> needs a group: <i>None of the milk</i> — not "none milk".</li>
+            <li><b>no-one</b> is written with a hyphen: <i>No-one knows.</i> (<i>No one</i> = two words is also seen, but we write <b>no-one</b> here.)</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </details>
+
+  <div class="card">
+    <div id="modebar" class="modebar">
+      <button class="tab on" data-mode="mcq1">1 · Choose the word A</button>
+      <button class="tab" data-mode="mcq2">2 · Choose the word B</button>
+      <button class="tab" data-mode="type1">3 · Type it in A</button>
+      <button class="tab" data-mode="type2">4 · Type it in B</button>
+      <button class="tab" data-mode="judge1">5 · Correct or not? A</button>
+      <button class="tab" data-mode="judge2">6 · Correct or not? B</button>
+    </div>
+
+    <div id="quiz">
+      <div class="stats">
+        <span class="counter" id="counter">1 / 10</span>
+        <div class="bar"><i id="barfill"></i></div>
+        <span class="score" id="score">0 ✓</span>
+      </div>
+
+      <div id="body"></div>
+
+      <div class="feedback" id="fb">
+        <span class="verdict" id="fbVerdict"></span>
+        <span id="fbText"></span>
+        <span class="aside" id="fbAside"></span>
+      </div>
+
+      <div class="row">
+        <button class="btn" id="checkBtn">Check</button>
+        <button class="btn ghost hidden" id="nextBtn">Next →</button>
+      </div>
+      <p class="kbhint" id="kbhint">Tip: use keys <kbd>1</kbd>–<kbd>4</kbd> to answer, <kbd>Enter</kbd> for Check / Next.</p>
+    </div>
+
+    <div id="results" class="results hidden"></div>
+  </div>
+
+  <footer class="tiny">Self-contained practice page · works offline · your score stays in this tab.</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ============================ DATA ============================ */
+
+  // ---- Set 1: multiple choice ------------------------------------
+  const MCQ = [
+    { q:"I opened the fridge, but there was ___ to eat.",
+      opts:["nothing","anything","everything","something"], a:"nothing",
+      why:"In a positive sentence we use <b>nothing</b>. Compare: <i>There wasn't anything to eat</i> (negative sentence → anything).", ru:"Я открыл холодильник, но есть было ___." },
+
+    { q:"___ brother can swim, so they never go to the pool.",
+      opts:["Neither","None","Both","Either"], a:"Neither",
+      why:"The gap is followed by a <b>singular</b> noun (<i>brother</i>), so only <b>neither</b> can fill it — <i>none brother</i> is impossible, because <i>none</i> never goes directly before a singular noun.", ru:"___ брат не умеет плавать, поэтому они никогда не ходят в бассейн." },
+
+    { q:"___ of the twenty students passed the exam — the results were terrible.",
+      opts:["None","Neither","No-one","Both"], a:"None",
+      why:"A whole class is 3+ people → <b>none of</b>. <i>Neither</i> would need exactly two students.", ru:"___ из двадцати студентов не сдал экзамен — результаты были ужасные." },
+
+    { q:"I looked for my keys everywhere, but I found them ___.",
+      opts:["nowhere","anywhere","somewhere","nothing"], a:"nowhere",
+      why:"Zero places → <b>nowhere</b>. After a negative verb you would say <i>I didn't find them anywhere</i>.", ru:"Я искал ключи повсюду, но нашёл их ___." },
+
+    { q:"___ is perfect; everyone makes mistakes.",
+      opts:["Nobody","Anybody","Somebody","Everything"], a:"Nobody",
+      why:"A general statement about all people → <b>Nobody</b> (= no-one). Note the singular verb <i>is</i>.", ru:"___ не идеален; все делают ошибки." },
+
+    { q:"I tried on two jackets, but ___ jacket fitted, so I left the shop empty-handed.",
+      opts:["neither","none","either","both"], a:"neither",
+      why:"Exactly two jackets + negative meaning → <b>neither</b> + singular noun <i>jacket</i>.", ru:"Я примерил две куртки, но ___ куртка подошла, поэтому я ушёл из магазина с пустыми руками." },
+
+    { q:"You can have ___ tea or coffee — but not both.",
+      opts:["either","neither","both","none"], a:"either",
+      why:"A choice between two options → <b>either … or …</b>.", ru:"Ты можешь взять ___ чай или кофе — но не то и другое сразу." },
+
+    { q:"___ my sister and my brother live in Moscow.",
+      opts:["Both","Either","Neither","None"], a:"Both",
+      why:"The two are included together → <b>Both … and …</b>, with a plural verb <i>live</i>.", ru:"___ моя сестра и мой брат живут в Москве." },
+
+    { q:"He speaks ___ French nor German; he only speaks Russian.",
+      opts:["neither","either","both","none"], a:"neither",
+      why:"The fixed pair is <b>neither … nor</b>.", ru:"Он не говорит ___ по-французски, ни по-немецки — только по-русски." },
+
+    { q:"___ of the three proposals was accepted, so the project was dropped.",
+      opts:["None","Neither","No-one","Nothing"], a:"None",
+      why:"Three items → <b>none of</b>. <i>No-one</i> only refers to people.", ru:"___ из трёх предложений не было принято, поэтому проект закрыли." },
+
+    { q:"I know ___ about physics — it is a complete mystery to me.",
+      opts:["nothing","anything","none","nowhere"], a:"nothing",
+      why:"Positive sentence + a thing → <b>nothing</b>.", ru:"Я ___ знаю о физике — для меня это полная загадка." },
+
+    { q:"Two routes lead to the station, but ___ route is safe at night — both are closed after dark.",
+      opts:["neither","none","both","either"], a:"neither",
+      why:"Exactly two routes, and both are closed → <b>neither</b> + singular noun <i>route</i>. (<i>None route</i> is impossible — <i>none</i> never precedes a singular noun.)", ru:"Две дороги ведут к станции, но ___ дорога безопасна ночью — обе закрыты после темноты." },
+
+    { q:"She said ___ about the accident and left the room.",
+      opts:["nothing","anything","none","neither"], a:"nothing",
+      why:"The verb is positive (<i>said</i>), so we use <b>nothing</b>. With a negative verb: <i>She didn't say anything</i>.", ru:"Она ___ не сказала об аварии и вышла из комнаты." },
+
+    { q:"___ can predict the future — not even experts.",
+      opts:["Nobody","Anybody","Somebody","Everything"], a:"Nobody",
+      why:"Zero people as the subject of a positive verb → <b>Nobody</b>.", ru:"___ не может предсказать будущее — даже специалисты." },
+
+    { q:"___ the manager nor the staff knew about the change.",
+      opts:["Neither","Either","Both","None"], a:"Neither",
+      why:"The pair is <b>neither … nor …</b> — not one and not the other.", ru:"___ менеджер, ни сотрудники не знали об изменениях." },
+
+    { q:"___ you apologize or you leave my office.",
+      opts:["Either","Neither","Both","None"], a:"Either",
+      why:"Two alternatives → <b>Either … or …</b>.", ru:"___ ты извинишься, или ты покинешь мой кабинет." },
+
+    { q:"We went ___ interesting last weekend — we just stayed at home.",
+      opts:["nowhere","anywhere","somewhere","nothing"], a:"nowhere",
+      why:"Place word needed with a positive verb → <b>nowhere</b>. <i>Anywhere</i> needs a negative or question.", ru:"В выходные мы ___ интересного не посетили — просто остались дома." },
+
+    { q:"Look at the table — everything ___ ready for the guests.",
+      opts:["is","are","be","been"], a:"is",
+      why:"<b>Everything</b> takes a <b>singular</b> verb, so it is <b>is</b>. (<i>“Look at the table”</i> keeps the sentence in the present, so only one answer works here.)", ru:"Посмотри на стол — всё готово для гостей." },
+
+    { q:"Both my parents ___ teachers, and so is my aunt.",
+      opts:["are","is","was","has been"], a:"are",
+      why:"<b>Both</b> is always plural → <i>Both my parents <b>are</b> teachers.</i>", ru:"Мои родители — учителя, и моя тётя тоже." },
+
+    { q:"How much milk is left? — ___ of it. The bottle is completely empty.",
+      opts:["None","Nothing","Nobody","Neither"], a:"None",
+      why:"<i>How much …?</i> asks about a quantity, so the answer is <b>None</b> (= not any of it). <i>Nothing</i> would answer <i>What is left?</i> — a different question.", ru:"Сколько молока осталось? — ___. Бутылка совсем пустая." }
+  ];
+
+  // ---- Set 2: typing ---------------------------------------------
+  // gaps: array of accepted-answer arrays, one per ___ in the sentence
+  const TYPE = [
+    { q:"I knocked on the door twice, but ___ answered.",
+      gaps:[["nobody","no-one"]],
+      why:"Zero people → <b>nobody</b> or <b>no-one</b> (written with a hyphen).", ru:"Я дважды постучал в дверь, но ___ не ответил." },
+
+    { q:"Every seat was taken, so there was ___ to sit down.",
+      gaps:[["nowhere"]],
+      why:"Zero places → <b>nowhere</b> + <i>to</i> + verb: <i>there was nowhere to sit down.</i> (<i>Anywhere</i> needs a negative verb: <i>there wasn't anywhere to sit</i>.)", ru:"Все места были заняты, так что сесть было ___." },
+
+    { q:"There is ___ in the box — it is completely empty.",
+      gaps:[["nothing","none"]],
+      why:"Zero things → <b>nothing</b>. <i>There is none in the box</i> is also good English, so that answer is accepted too.", ru:"В коробке ___ — она совсем пустая." },
+
+    { q:"How many of the five answers were right? — ___.",
+      gaps:[["none","none of them"]],
+      why:"A group of five → <b>None</b> (or <i>None of them</i>).", ru:"Сколько из пяти ответов были правильными? — ___." },
+
+    { q:"___ candidate had the right experience, so we kept looking.",
+      gaps:[["neither"]],
+      why:"Exactly two candidates + negative meaning → <b>Neither</b> + singular noun <i>candidate</i>.", ru:"___ кандидат имел нужный опыт, поэтому мы продолжали искать." },
+
+    { q:"The shop has two buses to the centre and ___ bus is fine — number 3 or number 7.",
+      gaps:[["either","any"]],
+      why:"With exactly two, <b>either</b> + singular noun means “one or the other”. <i>Any bus</i> is also accepted here and sounds natural in speech, though <i>any</i> is the usual word for three or more. <i>Each bus</i> would be wrong — it would mean both of them are fine, and <i>each</i> points at them one by one.", ru:"В магазине есть два автобуса до центра, и ___ автобус подходит — номер 3 или номер 7." },
+
+    { q:"My mother is a doctor and my father is one too, so ___ of my parents are doctors.",
+      gaps:[["both"]],
+      why:"The context says <b>each</b> parent is a doctor, so the two together → <b>Both of</b> + plural verb <i>are</i>. (With no context, other words would fit the same frame — that is why the sentence gives us one.)", ru:"Моя мама врач, и мой папа тоже, так что ___ из моих родителей врачи." },
+
+    { q:"He was so hungry that he bought ___ the cake ___ the ice cream and ate everything.",
+      gaps:[["both"],["and"]],
+      why:"He bought <b>everything</b>, so we need the inclusive pair <b>both … and …</b>. (<i>neither … nor …</i> is also a real pair, but it would mean he bought nothing — that contradicts “so hungry”.)", ru:"Он был так голоден, что купил ___ торт ___ мороженое и съел всё." },
+
+    { q:"___ Anna ___ Peter came to the party — both of them stayed at home because of the storm.",
+      gaps:[["neither"],["nor"]],
+      why:"Nobody came, so we need the negative pair <b>neither … nor …</b>. (<i>either … or</i> would mean one of them did come, contradicting “both stayed at home”.)", ru:"___ Анна, ___ Пётр не пришли на вечеринку — оба остались дома из-за бури." },
+
+    { q:"___ you finish the report today ___ I will ask someone else.",
+      gaps:[["either"],["or"]],
+      why:"A choice between two possibilities → <b>either … or …</b>.", ru:"___ ты сдашь отчёт сегодня, ___ я попрошу кого-нибудь другого." },
+
+    { q:"___ told me about the meeting — the room was empty all morning.",
+      gaps:[["nobody","no-one"]],
+      why:"Zero people, positive verb → <b>nobody / no-one</b>.", ru:"___ не рассказал мне о встрече — комната всё утро была пуста." },
+
+    { q:"She didn't go ___ last night; she stayed home.",
+      gaps:[["anywhere"]],
+      why:"After a negative verb we use the <i>any-</i> form: <b>not … anywhere</b>. Saying <i>didn't go nowhere</i> is a double negative.", ru:"Вчера вечером она ___ не ходила; она осталась дома." },
+
+    { q:"Neither the driver ___ the passengers were hurt.",
+      gaps:[["nor"]],
+      why:"<b>neither … nor</b> is a fixed pair — never <i>neither … or</i>.", ru:"___ водитель, ни пассажиры не пострадали." },
+
+    { q:"There were two lifts, but ___ lift was working.",
+      gaps:[["neither"]],
+      why:"Two lifts + negative meaning → <b>neither</b> + singular noun <i>lift</i>.", ru:"Было два лифта, но ___ лифт не работал." },
+
+    { q:"___ of the thirty guests came, so the hall stayed empty all evening.",
+      gaps:[["none","not one"]],
+      why:"Thirty is three or more → <b>none of</b>. <i>Neither</i> is only for two.", ru:"___ из тридцати гостей не пришёл, поэтому зал пустовал весь вечер." },
+
+    { q:"I have three brothers, and ___ of them lives in this city — they all live abroad.",
+      gaps:[["none","not one"]],
+      why:"Three brothers → <b>none of</b> (three or more). <i>Neither</i> would need exactly two.", ru:"У меня три брата, и ___ из них не живёт в этом городе — все живут за границей." },
+
+    { q:"___ of the milk is left in the fridge — not a single drop. We must buy more.",
+      gaps:[["none"]],
+      why:"<b>None of</b> + uncountable noun <i>the milk</i>, with a singular verb: <i>None of the milk <b>is</b> left.</i>", ru:"___ молока не осталось в холодильнике — ни капли. Нужно купить ещё." },
+
+    { q:"___ twin wants to go to bed — they both want to stay up.",
+      gaps:[["neither"]],
+      why:"Two children and a negative meaning → <b>neither</b> + singular noun <i>twin</i>.", ru:"___ близнец не хочет спать — оба хотят ещё посидеть." },
+
+    { q:"We invited twenty people, but ___ of them came — the room stayed empty.",
+      gaps:[["none","not one"]],
+      why:"Twenty people → <b>none of</b>. The empty room rules out <i>some</i>.", ru:"Мы пригласили двадцать человек, но ___ из них не пришёл — комната осталась пустой." },
+
+    { q:"She has two phones, but ___ phone has a working battery, so she can't call anyone.",
+      gaps:[["neither"]],
+      why:"Two phones + negative meaning → <b>neither</b> + singular noun <i>phone</i>.", ru:"У неё два телефона, но ___ телефон не работает от батареи, поэтому она никому не может позвонить." },
+  ];
+
+  // ---- Set 3: correct or not? ------------------------------------
+  const JUDGE = [
+    { s:"I didn't see nobody at the party.", ok:false,
+      fix:"I didn't see anybody at the party.",
+      why:"Two negatives in one clause (<i>didn't</i> + <i>nobody</i>) are wrong in standard English. Use <b>anybody</b> after a negative verb — or say <i>I saw nobody</i>.", ru:"Я не видел никого на вечеринке." },
+
+    { s:"Nobody knows the answer.", ok:true,
+      why:"Correct. <b>Nobody</b> + positive verb, singular verb <i>knows</i>.", ru:"Никто не знает ответа." },
+
+    { s:"None of the three offers was acceptable.", ok:true,
+      why:"Correct. <b>None of</b> + plural noun (three or more) with a singular verb <i>was</i> — the careful form.", ru:"Ни одно из трёх предложений не было приемлемым." },
+
+    { s:"Neither answer is correct, so please explain it again.", ok:true,
+      why:"Correct. <b>Neither</b> + singular noun (<i>answer</i>) takes a singular verb: <i>Neither answer <b>is</b> correct.</i>", ru:"Ни один из двух ответов не верен, поэтому объясните, пожалуйста, ещё раз." },
+
+    { s:"None of the students were ready for the test.", ok:true,
+      why:"Correct. After <b>none of</b> + a plural noun, a plural verb (<i>were</i>) is widely accepted; careful writing often prefers <i>was</i>.", ru:"Ни один из студентов не был готов к тесту." },
+
+    { s:"Both of my sisters is married.", ok:false,
+      fix:"Both of my sisters are married.",
+      why:"<b>Both</b> is plural → <i>are</i>.", ru:"Обе мои сестры замужем." },
+
+    { s:"He doesn't know nothing about cars.", ok:false,
+      fix:"He doesn't know anything about cars. / He knows nothing about cars.",
+      why:"Double negative. Choose one negative: <b>not … anything</b> or <b>nothing</b>.", ru:"Он ничего не знает о машинах." },
+
+    { s:"None candidate had the right experience.", ok:false,
+      fix:"Neither candidate had the right experience.",
+      why:"This is the firm rule: <b>none</b> cannot stand directly before a singular noun. <i>None candidate</i> is always wrong — you need <i>neither candidate</i>, or <i>none of the candidates</i>.", ru:"Ни один кандидат не имел нужного опыта." },
+
+    { s:"Neither of my three sisters is married.", ok:false,
+      fix:"None of my three sisters is married.",
+      why:"With <b>three</b> people we need <b>none of</b>. <i>Neither</i> is only for two — with three it is plainly wrong.", ru:"Ни одна из трёх моих сестёр не замужем." },
+
+    { s:"Either you or your brother has to sign the form.", ok:true,
+      why:"Correct. With <b>either … or</b> the verb agrees with the nearer subject (<i>your brother → has</i>).", ru:"Либо ты, либо твой брат должен подписать бланк." },
+
+    { s:"We went to nowhere last weekend.", ok:false,
+      fix:"We went nowhere last weekend. / We didn't go anywhere last weekend.",
+      why:"<b>Nowhere</b> is not used with the preposition <i>to</i>. It replaces the whole place phrase: <i>go nowhere</i>.", ru:"В выходные мы никуда не ходили." },
+
+    { s:"Neither Tom nor his friends were invited.", ok:true,
+      why:"Correct. With <b>neither … nor</b> the verb agrees with the <b>nearer</b> subject — <i>friends</i> is plural → <i>were</i>.", ru:"Ни Тома, ни его друзей не пригласили." },
+
+    { s:"Nothing happened while you were away.", ok:true,
+      why:"Correct. <b>Nothing</b> + positive verb, singular verb <i>happened</i>.", ru:"Ничего не случилось, пока тебя не было." },
+
+    { s:"Both Anna and Maria speaks Spanish.", ok:false,
+      fix:"Both Anna and Maria speak Spanish.",
+      why:"<b>Both … and</b> makes a plural subject → <i>speak</i>.", ru:"И Анна, и Мария говорят по-испански." },
+
+    { s:"No-one in the office knew where the file was.", ok:true,
+      why:"Correct. <b>No-one</b> is written with a hyphen and takes a singular verb: <i>No-one <b>knew</b>…</i> It means the same as <b>nobody</b>.", ru:"Никто в офисе не знал, где лежит файл." },
+
+    { s:"I don't like none of these colours.", ok:false,
+      fix:"I don't like any of these colours. / I like none of these colours.",
+      why:"Double negative again: after <i>don't</i> use <b>any of</b>, or keep <b>none of</b> with a positive verb.", ru:"Мне не нравится ни один из этих цветов." },
+
+    { s:"Neither twin wanted to go outside.", ok:true,
+      why:"Correct. <b>Neither</b> + singular noun (<i>twin</i>) + singular verb (<i>wanted</i>).", ru:"Ни одному из близнецов не хотелось выходить на улицу." },
+
+    { s:"Neither answer are correct.", ok:false,
+      fix:"Neither answer is correct.",
+      why:"<b>Neither</b> + singular noun takes a <b>singular</b> verb: <i>Neither answer <b>is</b> correct.</i>", ru:"Ни один из двух ответов не верен." },
+
+    { s:"None of the guest arrived on time.", ok:false,
+      fix:"None of the guests arrived on time.",
+      why:"After <b>none of</b> the noun must be plural (or uncountable): <i>none of the <b>guests</b></i>, not <i>none of the guest</i>.", ru:"Ни один из гостей не пришёл вовремя." },
+
+    { s:"None of the money was spent.", ok:true,
+      why:"Correct. With an uncountable noun after <b>none of</b>, the verb is singular: <i>None of the money <b>was</b> spent.</i>", ru:"Ни копейки из этих денег не потрачено." }
+  ];
+
+  /* ============================ STATE ============================ */
+
+  // every set is split into two activities of ten items each
+  const SETS = {
+    mcq1:   { items: shuffle(MCQ.slice(0,10)),    label:"Choose the missing word" },
+    mcq2:   { items: shuffle(MCQ.slice(10)),      label:"Choose the missing word" },
+    type1:  { items: shuffle(TYPE.slice(0,10)),   label:"Type the missing word(s)" },
+    type2:  { items: shuffle(TYPE.slice(10)),     label:"Type the missing word(s)" },
+    judge1: { items: shuffle(JUDGE.slice(0,10)),  label:"Is this sentence correct?" },
+    judge2: { items: shuffle(JUDGE.slice(10)),    label:"Is this sentence correct?" }
+  };
+  const ORDER = ["mcq1","mcq2","type1","type2","judge1","judge2"];
+  const family = m => m.replace(/\d+$/, "");        // "mcq1" -> "mcq"
+
+  let mode = "mcq1";   // must match a key in SETS
+  let idx = 0;
+  let score = 0;
+  let answered = false;
+  let misses = [];
+
+  const $ = id => document.getElementById(id);
+  const bodyEl = $("body");
+  const fb = $("fb"), fbVerdict = $("fbVerdict"), fbText = $("fbText"), fbAside = $("fbAside");
+  const checkBtn = $("checkBtn"), nextBtn = $("nextBtn");
+  const counterEl = $("counter"), scoreEl = $("score"), barfill = $("barfill");
+
+  function shuffle(a){
+    for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+    return a;
+  }
+
+  function norm(s){
+    var t = String(s == null ? "" : s);
+    if (t.normalize) { try { t = t.normalize("NFKD"); } catch(e){} }
+    return t
+      .toLowerCase()
+      .replace(/[\u2018\u2019\u02bc`\u00b4]/g, "'")            // curly apostrophes
+      .replace(/[\u2010\u2011\u2012\u2013\u2014\u2212]/g, "-")  // normalise dash variants to a hyphen
+      .replace(/[\u00a0\u2007\u202f]/g, " ")                    // non-breaking spaces
+      .replace(/[.,!?;:]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function gapHTML(txt){
+    return escapeHTML(txt).replace(/___/g, '<span class="gap">___</span>');
+  }
+  function escapeHTML(s){
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+
+  /* ============================ RENDER ============================ */
+
+  function current(){ return SETS[mode].items[idx]; }
+
+  function render(){
+    const item = current();
+    answered = false;
+    fb.className = "feedback";
+    fbVerdict.textContent = ""; fbText.innerHTML = ""; fbAside.innerHTML = "";
+    checkBtn.classList.remove("hidden");
+    checkBtn.disabled = false;
+    nextBtn.classList.add("hidden");
+
+    counterEl.textContent = (idx+1) + " / " + SETS[mode].items.length;
+    barfill.style.width = (idx / SETS[mode].items.length * 100) + "%";
+    scoreEl.textContent = score + " ✓";
+
+    $("kbhint").innerHTML = (family(mode) === "judge")
+      ? 'Tip: press <kbd>1</kbd> for “Correct”, <kbd>2</kbd> for “Not correct”, <kbd>Enter</kbd> for Next.'
+      : 'Tip: use keys <kbd>1</kbd>–<kbd>4</kbd> to answer, <kbd>Enter</kbd> for Check / Next.';
+
+    if(family(mode) === "mcq"){
+      checkBtn.classList.add("hidden");          // clicking an option is the check
+      bodyEl.innerHTML =
+        '<span class="tag">Pick one</span>' +
+        '<div class="prompt">' + gapHTML(item.q) + '</div>' +
+        '<button class="rubtn" type="button" aria-expanded="false">Показать перевод</button>' +
+        '<p class="ru">' + gapHTML(item.ru) + '</p>' +
+        '<div class="opts" id="opts"></div>';
+      const shuffled = shuffle(item.opts.slice());
+      const box = $("opts");
+      shuffled.forEach((opt, i) => {
+        const b = document.createElement("button");
+        b.className = "opt";
+        b.innerHTML = '<span class="key">' + (i+1) + '</span>' + escapeHTML(opt);
+        b.addEventListener("click", () => answerMCQ(opt));
+        box.appendChild(b);
+      });
+      checkBtn.disabled = true;
+    }
+
+    if(family(mode) === "type"){
+      bodyEl.innerHTML =
+        '<span class="tag">Write the missing word(s)</span>' +
+        '<div class="prompt" id="typed"></div>' +
+        '<button class="rubtn" type="button" aria-expanded="false">Показать перевод</button>' +
+        '<p class="ru" id="typedRu"></p>' +
+        '<p class="kbhint">Small function words like <i>and / nor / or</i> count too. Capitals and apostrophes are not judged.</p>';
+
+      // build sentence with real inputs in place of ___
+      const parts = item.q.split("___");
+      const wrap = $("typed");
+      wrap.innerHTML = "";
+      parts.forEach((p, i) => {
+        wrap.appendChild(document.createTextNode(p));
+        if(i < parts.length - 1){
+          const inp = document.createElement("input");
+          inp.type = "text";
+          inp.autocomplete = "off";
+          inp.spellcheck = false;
+          inp.setAttribute("aria-label", "gap " + (i+1));
+          inp.placeholder = "type here";
+          wrap.appendChild(inp);
+        }
+      });
+      const ruBox = $("typedRu");
+      if(ruBox){
+        let k = 0;
+        ruBox.innerHTML = escapeHTML(item.ru).replace(/___/g, function(){ return '<span class="gap">' + (++k) + '</span>'; });
+      }
+      const first = wrap.querySelector("input");
+      if(first) first.focus();
+      checkBtn.disabled = false;
+    }
+
+    if(family(mode) === "judge"){
+      checkBtn.classList.add("hidden");
+      bodyEl.innerHTML =
+        '<span class="tag">Correct or not?</span>' +
+        '<div class="sent">' + escapeHTML(item.s) + '</div>' +
+        '<button class="rubtn" type="button" aria-expanded="false">Показать перевод</button>' +
+        '<p class="ru">' + escapeHTML(item.ru) + '</p>' +
+        '<div class="opts">' +
+          '<button class="opt" id="yes"><span class="key">1</span>✓ Correct</button>' +
+          '<button class="opt" id="no"><span class="key">2</span>✗ Not correct</button>' +
+        '</div>';
+      $("yes").addEventListener("click", () => answerJudge(true));
+      $("no").addEventListener("click", () => answerJudge(false));
+      checkBtn.disabled = true;
+    }
+  }
+
+  /* ============================ ANSWERING ============================ */
+
+  function finish(correct, goodMsg){
+    answered = true;
+    if(correct){ score++; }
+    barfill.style.width = ((idx+1) / SETS[mode].items.length * 100) + "%";
+    scoreEl.textContent = score + " ✓";
+
+    fb.classList.add("show", correct ? "ok" : "no");
+    fbVerdict.textContent = correct ? "✓ " + (goodMsg || "Correct!") : "✗ Not quite";
+    return correct;
+  }
+
+  function answerMCQ(opt){
+    if(answered) return;
+    const item = current();
+    const correct = opt === item.a;
+    [...document.querySelectorAll("#opts .opt")].forEach(b => {
+      b.disabled = true;
+      const txt = b.textContent.replace(/^\d/,"").trim();
+      if(txt === item.a) b.classList.add("correct");
+      else if(txt === opt) b.classList.add("wrong");
+      else b.classList.add("dim");
+    });
+    finish(correct);
+    fbText.innerHTML = correct ? "" : "Answer: <b>" + escapeHTML(item.a) + "</b>";
+    fbAside.innerHTML = item.why;
+    if(!correct) misses.push({ q:item.q, right:item.a, why:item.why });
+    afterAnswer();
+  }
+
+  function checkTyped(){
+    if(answered) return;
+    const item = current();
+    const inputs = [...bodyEl.querySelectorAll("input")];
+    if(inputs.some(i => !i.value.trim())){
+      fb.className = "feedback show no";
+      fbVerdict.textContent = "✎ Fill in every gap first";
+      fbText.innerHTML = "";
+      fbAside.innerHTML = "";
+      inputs.find(i => !i.value.trim()).focus();
+      return;
+    }
+    let allOK = true;
+    const given = [];
+    inputs.forEach((inp, i) => {
+      const accepted = (item.gaps[i] || []).map(norm);
+      const ok = accepted.indexOf(norm(inp.value)) !== -1;
+      inp.classList.add(ok ? "correct" : "wrong");
+      inp.disabled = true;
+      given.push(inp.value.trim());
+      if(!ok) allOK = false;
+    });
+    finish(allOK);
+    const right = item.gaps.map(g => g[0]).join(" … ");
+    fbText.innerHTML = allOK ? "" : "Model answer: <b>" + escapeHTML(right) + "</b>";
+    fbAside.innerHTML = item.why;
+    if(!allOK) misses.push({ q:item.q, right:right, why:item.why, got:given.join(" / ") });
+    afterAnswer();
+  }
+
+  function answerJudge(saysCorrect){
+    if(answered) return;
+    const item = current();
+    const correct = (saysCorrect === item.ok);
+    $("yes").disabled = true; $("no").disabled = true;
+    const rightBtn = item.ok ? $("yes") : $("no");
+    rightBtn.classList.add("correct");
+    const wrongBtn = item.ok ? $("no") : $("yes");
+    if(!correct) wrongBtn.classList.add("wrong"); else wrongBtn.classList.add("dim");
+
+    finish(correct);
+    let msg = item.ok ? "This sentence is correct." : "This sentence is <b>not</b> correct.";
+    if(!item.ok && item.fix) msg += ' Better: <b>' + escapeHTML(item.fix) + "</b>";
+    fbText.innerHTML = correct ? msg : msg;
+    fbAside.innerHTML = item.why;
+    if(!correct) misses.push({ q:item.s, right:(item.ok ? "✓ This sentence is correct" : "✗ " + item.fix), why:item.why });
+    afterAnswer();
+  }
+
+  function afterAnswer(){
+    checkBtn.classList.add("hidden");
+    nextBtn.classList.remove("hidden");
+    nextBtn.textContent = (idx + 1 === SETS[mode].items.length) ? "See results →" : "Next →";
+    nextBtn.focus({ preventScroll:true });
+  }
+
+  function next(){
+    if(!answered) return;
+    if(idx + 1 < SETS[mode].items.length){ idx++; render(); }
+    else results();
+  }
+
+  /* ============================ RESULTS ============================ */
+
+  function results(){
+    const total = SETS[mode].items.length;
+    const pct = Math.round(score / total * 100);
+    let line = "Keep practising — the rules are in the box at the top.";
+    if(pct === 100) line = "Perfect score. Nothing to fix!";
+    else if(pct >= 80) line = "Excellent — only small slips left.";
+    else if(pct >= 55) line = "Good progress. Check your misses below.";
+
+    let html =
+      '<div class="ring" style="--p:' + pct + '"><span>' + pct + '%<small>score</small></span></div>' +
+      '<p class="verdictline">' + score + ' / ' + total + ' correct</p>' +
+      '<p class="lede" style="margin:0 auto">' + line + '</p>';
+
+    if(misses.length){
+      html += '<div class="review"><h3>Where it went wrong</h3>';
+      misses.forEach(m => {
+        html += '<div class="miss">' +
+          escapeHTML(m.q).replace(/___/g, ' <span class="gap" style="min-width:40px">?</span> ') +
+          (m.got ? '<br><span class="w">you wrote: ' + escapeHTML(m.got) + '</span>' : '') +
+          '<br><b>→ ' + escapeHTML(m.right) + '</b>' +
+          '<span class="y">' + m.why + '</span></div>';
+      });
+      html += '</div>';
+    }
+
+    html += '<div class="row" style="justify-content:center">' +
+              '<button class="btn big" id="again">Practise this set again</button>' +
+              '<button class="btn ghost" id="nextSet">Next activity →</button>' +
+            '</div>';
+
+    $("quiz").classList.add("hidden");
+    const r = $("results");
+    r.classList.remove("hidden");
+    r.innerHTML = html;
+
+    $("again").addEventListener("click", () => {
+      SETS[mode].items = shuffle(SETS[mode].items);
+      start();
+    });
+    $("nextSet").addEventListener("click", () => {
+      const i = ORDER.indexOf(mode);
+      switchMode(ORDER[(i + 1) % ORDER.length]);
+    });
+  }
+
+  function start(){
+    idx = 0; score = 0; misses = []; answered = false;
+    $("results").classList.add("hidden");
+    $("quiz").classList.remove("hidden");
+    render();
+  }
+
+  function switchMode(nm){
+    mode = nm;
+    [...document.querySelectorAll(".tab")].forEach(t => t.classList.toggle("on", t.dataset.mode === nm));
+    start();
+  }
+
+  /* ============================ EVENTS ============================ */
+
+  [...document.querySelectorAll(".tab")].forEach(t => {
+    t.addEventListener("click", () => switchMode(t.dataset.mode));
+  });
+
+  // «Показать перевод» — show/hide the Russian line for the current item
+  document.addEventListener("click", e => {
+    const btn = e.target.closest && e.target.closest(".rubtn");
+    if(!btn) return;
+    const ru = btn.nextElementSibling;
+    if(!ru || !ru.classList.contains("ru")) return;
+    const shown = ru.classList.toggle("on");
+    btn.setAttribute("aria-expanded", shown ? "true" : "false");
+    btn.textContent = shown ? "Скрыть перевод" : "Показать перевод";
+  });
+
+  checkBtn.addEventListener("click", () => { if(family(mode) === "type") checkTyped(); });
+  nextBtn.addEventListener("click", next);
+
+  document.addEventListener("keydown", e => {
+    const inInput = e.target.tagName === "INPUT";
+    if(inInput && e.key !== "Enter") return;
+
+    if(e.key === "Enter"){
+      e.preventDefault();              // also cancels the native button click → no double advance
+      if(e.repeat) return;             // ignore key held down
+      if(answered) next();             // feedback is already on screen → move on
+      else if(family(mode) === "type") checkTyped();   // submit the gaps
+      return;
+    }
+
+    if(inInput) return;
+    if(e.repeat) return;
+
+    if(e.key === "1" || e.key === "2" || e.key === "3" || e.key === "4"){
+      const n = parseInt(e.key, 10) - 1;
+      if(family(mode) === "mcq"){
+        const btns = document.querySelectorAll("#opts .opt");
+        if(btns[n] && !answered) btns[n].click();
+      } else if(family(mode) === "judge"){
+        if(answered) return;
+        if(n === 0) $("yes").click();
+        if(n === 1) $("no").click();
+      }
+    }
+  });
+
+  render();
+})();
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6892f90180ce84e',t:'MTc5NzA0MTM1NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6892f90180ce84e',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
